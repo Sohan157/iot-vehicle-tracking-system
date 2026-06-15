@@ -1,0 +1,844 @@
+[
+    {
+        "id": "a4c29448f8107c2c",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "0f9a4a5a3207b1ce",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "0d017484c02889dc",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Latitude",
+        "label": "Latitude",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 780,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "f7fba04c1d0edd4f",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Longitude",
+        "label": "Longitude",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 780,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "834cc734a05884f4",
+        "type": "ui-gauge",
+        "z": "a4c29448f8107c2c",
+        "name": "Speed",
+        "group": "0d017484c02889dc",
+        "order": 0,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Speed (km/h)",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "km/h",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "4",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "120",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 710,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d5d258bdf8a7b2a2",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Vehicle Status",
+        "label": "Vehicle Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 680,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "078f707a9a5ea61d",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Theft Alert",
+        "label": "Theft Alert",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 690,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "a9eb8bbc4403ba02",
+        "type": "mqtt in",
+        "z": "a4c29448f8107c2c",
+        "name": "Latitude MQTT",
+        "topic": "vehicle/latitude",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "df93d6be4645235b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1180,
+        "y": 660,
+        "wires": [
+            [
+                "0f9a4a5a3207b1ce",
+                "d7b23587873ef6a2"
+            ]
+        ]
+    },
+    {
+        "id": "0d23f81160a497a7",
+        "type": "mqtt in",
+        "z": "a4c29448f8107c2c",
+        "name": "Longitude MQTT",
+        "topic": "vehicle/longitude",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "df93d6be4645235b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1180,
+        "y": 760,
+        "wires": [
+            [
+                "f7fba04c1d0edd4f",
+                "d7b23587873ef6a2"
+            ]
+        ]
+    },
+    {
+        "id": "d332a28582a0ea8d",
+        "type": "mqtt in",
+        "z": "a4c29448f8107c2c",
+        "name": "Speed MQTT",
+        "topic": "vehicle/speed",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "df93d6be4645235b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1170,
+        "y": 880,
+        "wires": [
+            [
+                "834cc734a05884f4",
+                "fb1e94867a1550be",
+                "59dafaef01e9d16b"
+            ]
+        ]
+    },
+    {
+        "id": "fe1d8421873b5f0e",
+        "type": "mqtt in",
+        "z": "a4c29448f8107c2c",
+        "name": "Status MQTT",
+        "topic": "vehicle/status",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "df93d6be4645235b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1170,
+        "y": 980,
+        "wires": [
+            [
+                "d5d258bdf8a7b2a2",
+                "f8191d5637f704ec"
+            ]
+        ]
+    },
+    {
+        "id": "0cfd599b8a3f162b",
+        "type": "mqtt in",
+        "z": "a4c29448f8107c2c",
+        "name": "Alert MQTT",
+        "topic": "vehicle/alert",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "df93d6be4645235b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1170,
+        "y": 1080,
+        "wires": [
+            [
+                "078f707a9a5ea61d",
+                "cfc66ad0871b4b86"
+            ]
+        ]
+    },
+    {
+        "id": "d7b23587873ef6a2",
+        "type": "function",
+        "z": "a4c29448f8107c2c",
+        "name": "Vehicle Location",
+        "func": "if (msg.topic === \"vehicle/longitude\") {\n    flow.set(\"lon\", Number(msg.payload));\n\n    let lat = flow.get(\"lat\");\n    let lon = flow.get(\"lon\");\n\n    node.warn(\"LAT=\" + lat + \" LON=\" + lon);\n\n    msg.payload = {\n        name: \"Vehicle\",\n        lat: lat,\n        lon: lon,\n        icon: \"fa-car\",\n        track: true,\n        panit: true\n    };\n\n    return msg;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1540,
+        "y": 700,
+        "wires": [
+            [
+                "108c796bf822cfba",
+                "9ccbfb825e0936d7",
+                "45d48281a5cd0e6a"
+            ]
+        ]
+    },
+    {
+        "id": "9ccbfb825e0936d7",
+        "type": "worldmap",
+        "z": "a4c29448f8107c2c",
+        "name": "Vehicle Map",
+        "lat": "12.9716",
+        "lon": "77.5946",
+        "zoom": "15",
+        "layer": "OSMG",
+        "cluster": "",
+        "maxage": "",
+        "usermenu": "show",
+        "layers": "show",
+        "panit": "false",
+        "panlock": "false",
+        "zoomlock": "false",
+        "hiderightclick": "false",
+        "coords": "none",
+        "showgrid": "false",
+        "showruler": "false",
+        "allowFileDrop": "false",
+        "path": "/worldmap",
+        "overlist": "DR,CO,RA,DN",
+        "maplist": "OSMG,OSMC,EsriC,EsriS,UKOS",
+        "mapname": "",
+        "mapurl": "",
+        "mapopt": "",
+        "mapwms": false,
+        "x": 2050,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "108c796bf822cfba",
+        "type": "debug",
+        "z": "a4c29448f8107c2c",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1600,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "3a70bbe2228a5fdd",
+        "type": "inject",
+        "z": "a4c29448f8107c2c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1860,
+        "y": 780,
+        "wires": [
+            [
+                "5a0d54bda60d1957"
+            ]
+        ]
+    },
+    {
+        "id": "5a0d54bda60d1957",
+        "type": "function",
+        "z": "a4c29448f8107c2c",
+        "name": "Safe Zone",
+        "func": "msg.payload = {\n    name: \"Safe Zone\",\n    lat: 12.9716,\n    lon: 77.5946,\n    radius: 300,\n    color: \"green\",\n    fillColor: \"green\",\n    fillOpacity: 0.2\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2050,
+        "y": 640,
+        "wires": [
+            [
+                "9ccbfb825e0936d7"
+            ]
+        ]
+    },
+    {
+        "id": "45d48281a5cd0e6a",
+        "type": "worldmap-tracks",
+        "z": "a4c29448f8107c2c",
+        "name": "Vehicle Route",
+        "depth": "100",
+        "layer": "combined",
+        "smooth": false,
+        "x": 1820,
+        "y": 700,
+        "wires": [
+            [
+                "9ccbfb825e0936d7"
+            ]
+        ]
+    },
+    {
+        "id": "f8191d5637f704ec",
+        "type": "ui-template",
+        "z": "a4c29448f8107c2c",
+        "group": "0d017484c02889dc",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<div style=\"padding:20px;text-align:center;\">\n\n    <div v-if=\"msg && msg.payload==='Moving'\"\n         style=\"background:#4CAF50;color:white;\n         padding:20px;font-size:24px;border-radius:10px;\">\n         ✅ VEHICLE SAFE\n    </div>\n\n    <div v-if=\"msg && msg.payload==='Theft Suspected'\"\n         style=\"background:#f44336;color:white;\n         padding:20px;font-size:24px;border-radius:10px;\">\n         🚨 VEHICLE THEFT DETECTED\n    </div>\n\n</div>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1460,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "441c9b57c1b2be0d",
+        "type": "ui-chart",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "name": "Speed Chart",
+        "label": "Live Speed Monitoring",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Speed (km/h)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "100 ",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1770,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fb1e94867a1550be",
+        "type": "function",
+        "z": "a4c29448f8107c2c",
+        "name": "Speed Formatter",
+        "func": "msg.topic = \"Speed\";\nmsg.payload = Number(msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1510,
+        "y": 900,
+        "wires": [
+            [
+                "441c9b57c1b2be0d"
+            ]
+        ]
+    },
+    {
+        "id": "59dafaef01e9d16b",
+        "type": "function",
+        "z": "a4c29448f8107c2c",
+        "name": "Speed Analytics",
+        "func": "let speed = Number(msg.payload);\n\nlet maxSpeed = flow.get(\"maxSpeed\") || 0;\nlet totalSpeed = flow.get(\"totalSpeed\") || 0;\nlet count = flow.get(\"count\") || 0;\n\nif (speed > maxSpeed) {\n    maxSpeed = speed;\n}\n\ntotalSpeed += speed;\ncount += 1;\n\nflow.set(\"maxSpeed\", maxSpeed);\nflow.set(\"totalSpeed\", totalSpeed);\nflow.set(\"count\", count);\n\nlet avgSpeed = (totalSpeed / count).toFixed(1);\n\nreturn [\n    {payload: maxSpeed},\n    {payload: avgSpeed},\n    null,\n    {payload: count}\n];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1740,
+        "y": 980,
+        "wires": [
+            [
+                "5cf3a46bcf35ec71"
+            ],
+            [
+                "80ce46052b748ae7"
+            ],
+            [],
+            [
+                "404528d5cdaca36d"
+            ]
+        ]
+    },
+    {
+        "id": "5cf3a46bcf35ec71",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Max Speed",
+        "label": "Max Speed",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2010,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "80ce46052b748ae7",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Average Speed",
+        "label": "Average Speed",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2020,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "4dc4a4abfa3093f6",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Theft Events",
+        "label": "Theft Events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2010,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "404528d5cdaca36d",
+        "type": "ui-text",
+        "z": "a4c29448f8107c2c",
+        "group": "35935b56089a26e9",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "Total Logs",
+        "label": "Total Logs",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2010,
+        "y": 1100,
+        "wires": []
+    },
+    {
+        "id": "cfc66ad0871b4b86",
+        "type": "function",
+        "z": "a4c29448f8107c2c",
+        "name": "Theft Alert",
+        "func": "\nlet thefts = flow.get(\"thefts\") || 0;\n\nif (msg.payload.includes(\"Outside\")) {\n    thefts++;\n    flow.set(\"thefts\", thefts);\n}\n\nmsg.payload = thefts;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1470,
+        "y": 1080,
+        "wires": [
+            [
+                "4dc4a4abfa3093f6"
+            ]
+        ]
+    },
+    {
+        "id": "6b3c15530b1e850b",
+        "type": "function",
+        "z": "a4c29448f8107c2c",
+        "name": "function ",
+        "func": "msg.payload = {\n    name: \"TEST\",\n    lat: 12.9716,\n    lon: 77.5946,\n    icon: \"car\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1760,
+        "y": 400,
+        "wires": [
+            [
+                "9ccbfb825e0936d7"
+            ]
+        ]
+    },
+    {
+        "id": "fdef482dd926a74e",
+        "type": "inject",
+        "z": "a4c29448f8107c2c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1460,
+        "y": 380,
+        "wires": [
+            [
+                "6b3c15530b1e850b"
+            ]
+        ]
+    },
+    {
+        "id": "0d017484c02889dc",
+        "type": "ui-group",
+        "name": "Vehicle Monitoring",
+        "page": "87b351de3ee4ab0c",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "35935b56089a26e9",
+        "type": "ui-group",
+        "name": "Vehicle Monitoring",
+        "page": "87b351de3ee4ab0c",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "df93d6be4645235b",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "test.mosquitto.org",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "87b351de3ee4ab0c",
+        "type": "ui-page",
+        "name": "Vehicle Tracking Dashboard",
+        "ui": "2ee18f68aed86702",
+        "path": "/vehicle",
+        "icon": "directions_car",
+        "layout": "grid",
+        "theme": "85af163ce75b7657",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": -1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "2ee18f68aed86702",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "85af163ce75b7657",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "5c1722ba42478b62",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2",
+            "node-red-contrib-web-worldmap": "5.8.1"
+        }
+    }
+]
